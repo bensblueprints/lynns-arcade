@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 33% 4%;
+    --foreground: 240 20% 96%;
+    --card: 240 33% 4%;
+    --card-foreground: 240 20% 96%;
+    --popover: 240 33% 4%;
+    --popover-foreground: 240 20% 96%;
+    --primary: 191 100% 50%;
+    --primary-foreground: 240 33% 4%;
+    --secondary: 330 100% 50%;
+    --secondary-foreground: 240 20% 96%;
+    --muted: 240 20% 15%;
+    --muted-foreground: 240 10% 60%;
+    --accent: 43 100% 50%;
+    --accent-foreground: 240 33% 4%;
+    --destructive: 345 100% 45%;
+    --destructive-foreground: 240 20% 96%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 191 100% 50%;
+    --radius: 0.625rem;
+  }
+
+  body {
+    @apply bg-playfield text-electric-white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0,212,255,0.5), 0 0 30px rgba(0,212,255,0.3), 0 0 60px rgba(0,212,255,0.2);
+  }
+
+  .text-glow-magenta {
+    text-shadow: 0 0 10px rgba(255,0,128,0.5), 0 0 30px rgba(255,0,128,0.3), 0 0 60px rgba(255,0,128,0.2);
+  }
+
+  .text-glow-amber {
+    text-shadow: 0 0 10px rgba(255,184,0,0.5), 0 0 30px rgba(255,184,0,0.3);
+  }
+
+  .chrome-border {
+    border: 2px solid rgba(192, 192, 200, 0.3);
+  }
+
+  .chrome-gradient {
+    background: linear-gradient(135deg, rgba(192,192,200,0.15) 0%, rgba(192,192,200,0.05) 50%, rgba(192,192,200,0.15) 100%);
+  }
+
+  .neon-border-blue {
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2), inset 0 0 10px rgba(0, 212, 255, 0.1);
+  }
+
+  .neon-border-magenta {
+    border: 2px solid rgba(255, 0, 128, 0.5);
+    box-shadow: 0 0 10px rgba(255, 0, 128, 0.2), inset 0 0 10px rgba(255, 0, 128, 0.1);
+  }
+
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+  }
+
+  .dot-matrix {
+    background-image: radial-gradient(circle, rgba(192,192,200,0.05) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .glass-reflection {
+    background: linear-gradient(
+      180deg,
+      rgba(192, 192, 200, 0.03) 0%,
+      transparent 50%,
+      rgba(192, 192, 200, 0.02) 100%
+    );
+  }
+
+  .playfield-grid {
+    background-image:
+      linear-gradient(30deg, rgba(192,192,200,0.03) 1px, transparent 1px),
+      linear-gradient(-30deg, rgba(192,192,200,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(192, 192, 200, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Hide Kimi Agent watermark */
+[data-kimi-agent],
+.kimi-agent,
+iframe[src*="kimi"],
+[class*="kimi"],
+[id*="kimi"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
